@@ -1,0 +1,34 @@
+{
+  "qaId": {
+    "found": true,
+    "sopId": "SOP_01",
+    "topic": "移位與防跌安全",
+    "answerZh": "移位前務必鎖定輪椅雙邊煞車、收起腳踏板，並讓長輩雙腳平踩地面後再協助起身；若長輩體重較重或意識不清，須採雙人協作或使用移位輔具。",
+    "answerTargetLang": "Sebelum memindahkan lansia, pastikan kedua rem kursi roda terkunci, lipat pijakan kaki, dan pastikan kaki lansia menapak lantai. Jika berat atau lemah, lakukan berdua atau gunakan alat bantu.",
+    "disclaimer": "本助理僅回答經審閱之機構 SOP，翻譯內容須由督導定期抽樣檢核。"
+  },
+  "qaVi": {
+    "found": true,
+    "sopId": "SOP_02",
+    "topic": "飲水與防嗆咳",
+    "answerZh": "協助飲水時須讓長輩維持坐姿（至少 60 度以上），採小口慢飲；若有咳嗽或吞嚥困難徵兆應立即暫停，並通知護理師評估（系統不做醫療診斷）。",
+    "answerTargetLang": "Khi hỗ trợ uống nước, để cụ ngồi thẳng (ít nhất 60 độ) và uống từng ngụm nhỏ. Nếu có dấu hiệu ho hoặc khó nuốt, dừng ngay và báo điều dưỡng.",
+    "disclaimer": "本助理僅回答經審閱之機構 SOP，翻譯內容須由督導定期抽樣檢核。"
+  },
+  "drafts": [
+    {
+      "sourceLang": "id",
+      "caseId": "Case_A01",
+      "originalText": "Lansia minum air 200ml, ke toilet 2 kali, kondisi stabil",
+      "zhCareLogDraft": "Case_A01：協助飲水 200ml，如廁 2 次，精神與狀況穩定。",
+      "reviewStatus": "DRAFT（外語轉譯草稿，須由本國督導或護理師審閱確認）"
+    },
+    {
+      "sourceLang": "vi",
+      "caseId": "Case_B02",
+      "originalText": "Cụ uống 150ml nước, đi vệ sinh 1 lần, tình trạng bình thường",
+      "zhCareLogDraft": "Case_B02：協助飲水 150ml，如廁 1 次，精神與狀況穩定。",
+      "reviewStatus": "DRAFT（外語轉譯草稿，須由本國督導或護理師審閱確認）"
+    }
+  ]
+}

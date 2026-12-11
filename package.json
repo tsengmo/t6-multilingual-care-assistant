@@ -1,0 +1,9 @@
+{
+  "name": "ltc-t6-multilingual-care-assistant",
+  "version": "1.0.0",
+  "description": "T6 新進與外籍照服員多語照顧知識助理（中文／印尼語／越南語）",
+  "type": "module",
+  "scripts": {
+    "demo": "node scripts/runDemo.js"
+  }
+}

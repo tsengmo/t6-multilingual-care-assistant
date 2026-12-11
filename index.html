@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T6 新進與外籍照服員多語照顧知識助理</title>
+<style>
+body { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222;}
+h1 { font-size: 1.5rem;}
+h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom:.3rem;}
+label { display: block; margin:.8rem 0.3rem; font-weight: bold;}
+select, input[type="text"], textarea { width: 100%; padding:.5rem; font-size: 1rem; box-sizing: border-box;}
+button { margin-top: 1rem; padding:.6rem 1.4rem; font-size: 1rem; cursor: pointer;}
+.result { margin-top: 1rem; padding: 1rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 6px; white-space: pre-wrap;}
+.result:empty { display: none;}
+.disclaimer { color: #666; font-size:.9rem;}
+.example { color: #555; font-size:.9rem;}
+</style>
+</head>
+<body>
+<h1>T6 新進與外籍照服員多語照顧知識助理</h1>
+<p>依機構 SOP 回答多語照顧問題（繁體中文／印尼語／越南語），並可將母語照顧描述轉譯為中文照顧紀錄草稿。本助理僅回答經審閱之機構 SOP，不提供醫療診斷。</p>
+
+<h2>多語 SOP 問答</h2>
+<label for="lang">回答語言</label>
+<select id="lang">
+<option value="zh">繁體中文</option>
+<option value="id" selected>印尼語 (Bahasa Indonesia)</option>
+<option value="vi">越南語 (Tiếng Việt)</option>
+</select>
+
+<label for="question">問題（可用中文、印尼語或越南語輸入）</label>
+<input type="text" id="question" placeholder="例如：Bagaimana cara memindahkan lansia ke kursi roda?">
+<p class="example">範例：移位／輪椅／喝水／飲水／How to move to wheelchair / Cách hỗ trợ cụ uống nước tránh sặc?</p>
+<button id="askBtn" type="button">查詢</button>
+<div class="result" id="answer"></div>
+
+<h2>母語照顧描述轉中文紀錄草稿</h2>
+<label for="noteLang">描述語言</label>
+<select id="noteLang">
+<option value="id" selected>印尼語 (Bahasa Indonesia)</option>
+<option value="vi">越南語 (Tiếng Việt)</option>
+</select>
+<label for="caseId">個案編號</label>
+<input type="text" id="caseId" value="Case_A01">
+<label for="rawText">母語照顧描述</label>
+<textarea id="rawText" rows="3">Lansia minum air 200ml, ke toilet 2 kali, kondisi stabil</textarea>
+<button id="translateBtn" type="button">轉譯為中文草稿</button>
+<div class="result" id="draft"></div>
+<p class="disclaimer">轉譯結果為草稿（DRAFT），須由本國督導或護理師審閱確認；翻譯內容須由督導定期抽樣檢核。</p>
+
+<script>
+// ---- 資料：內嵌自 data/sop_kb.json（與 Node 版相同內容） ----
+const SOP_KB = [
+{
+"id": "SOP_01",
+"topic": "移位與防跌安全",
+"keywords": ["移位", "輪椅", "防跌", "transfer", "kursi roda", "xe lăn", "ngã"],
+"zh": "移位前務必鎖定輪椅雙邊煞車、收起腳踏板，並讓長輩雙腳平踩地面後再協助起身；若長輩體重較重或意識不清，須採雙人協作或使用移位輔具。",
+"id_lang": "Sebelum memindahkan lansia, pastikan kedua rem kursi roda terkunci, lipat pijakan kaki, dan pastikan kaki lansia menapak lantai. Jika berat atau lemah, lakukan berdua atau gunakan alat bantu.",
+"vi": "Trước khi di chuyển cụ, phải khóa cả hai phanh xe lăn, gập chỗ để chân và đảm bảo hai chân cụ chạm sàn. Nếu cụ nặng hoặc yếu, cần 2 người hỗ trợ hoặc dùng dụng cụ hỗ trợ."
+},
+{
+"id": "SOP_02",
+"topic": "飲水與防嗆咳",
+"keywords": ["喝水", "飲水", "嗆咳", "minum", "tersedak", "uống nước", "sặc"],
+"zh": "協助飲水時須讓長輩維持坐姿（至少 60 度以上），採小口慢飲；若有咳嗽或吞嚥困難徵兆應立即暫停，並通知護理師評估（系統不做醫療診斷）。",
+"id_lang": "Pastikan lansia duduk tegak (minimal 60 derajat) saat minum sedikit demi sedikit. Jika batuk atau sulit menelan, segera hentikan dan lapor perawat.",
+"vi": "Khi hỗ trợ uống nước, để cụ ngồi thẳng (ít nhất 60 độ) và uống từng ngụm nhỏ. Nếu có dấu hiệu ho hoặc khó nuốt, dừng ngay và báo điều dưỡng."
+}
+];
+
+// ---- 核心邏輯：改寫自 src/multilingualCare.js ----
+// 瀏覽器版差異：loadSopKb() 直接回傳內嵌的 SOP_KB，不使用 Node 的 fs/path 讀檔。
+function loadSopKb() {
+return SOP_KB;
+}
+
+/**
+* 依機構 SOP 回答多語照顧問題（僅限教材範圍，不作醫療診斷）
+*/
+function answerSopQuestion(query, lang = 'id') {
+const kb = loadSopKb();
+const qLower = String(query).toLowerCase();
+const hit = kb.find((item) => item.keywords.some((k) => qLower.includes(k.toLowerCase())));
+
+if (!hit) {
+return {
+found: false,
+message: '此問題超出機構既有 SOP 教材範圍，請直接詢問現場資深照服員或護理師。',
+disclaimer: '本助理僅回答經審閱之機構 SOP，不提供醫療診斷。'
+};
+}
+
+return {
+found: true,
+sopId: hit.id,
+topic: hit.topic,
+answerZh: hit.zh,
+answerTargetLang: lang === 'vi'? hit.vi: lang === 'id'? hit.id_lang: hit.zh,
+disclaimer: '本助理僅回答經審閱之機構 SOP，翻譯內容須由督導定期抽樣檢核。'
+};
+}
+
+/**
+* 將外籍照服員母語描述轉譯為標準中文照顧紀錄草稿
+*/
+function translateCareNoteToZhDraft({ lang, rawText, caseId = 'Case_A01'}) {
+const text = String(rawText).trim();
+const translatedParts = [];
+
+const waterMatch = text.match(/(\d+)\s*(?:ml|cc)/i);
+if (waterMatch) translatedParts.push(`協助飲水 ${waterMatch[1]}ml`);
+if (/(toilet|kamar mandi|vệ sinh)/i.test(text)) {
+const toiletCount = text.match(/(\d+)\s*(?:kali|lần)/i);
+translatedParts.push(`如廁 ${toiletCount? toiletCount[1]: '1'} 次`);
+}
+if (/(makan|ăn)/i.test(text)) translatedParts.push('協助進食完成');
+if (/(stabil|bình thường|tốt)/i.test(text)) translatedParts.push('精神與狀況穩定');
+
+const summary =
+translatedParts.length > 0
+? translatedParts.join('，')
+: `（待人工對照原文補充）${text}`;
+
+return {
+sourceLang: lang,
+caseId,
+originalText: text,
+zhCareLogDraft: `${caseId}：${summary}。`,
+reviewStatus: 'DRAFT（外語轉譯草稿，須由本國督導或護理師審閱確認）'
+};
+}
+
+// ---- UI 綁定 ----
+document.getElementById('askBtn').addEventListener('click', () => {
+const lang = document.getElementById('lang').value;
+const question = document.getElementById('question').value.trim();
+const out = document.getElementById('answer');
+if (!question) {
+out.textContent = '請先輸入問題。';
+return;
+}
+const res = answerSopQuestion(question, lang);
+if (!res.found) {
+out.textContent = res.message + '\n\n' + res.disclaimer;
+} else {
+out.textContent = `\n${res.answerTargetLang}\n\n中文原文：${res.answerZh}\n\n${res.disclaimer}`;
+}
+});
+
+document.getElementById('translateBtn').addEventListener('click', () => {
+const res = translateCareNoteToZhDraft({
+lang: document.getElementById('noteLang').value,
+caseId: document.getElementById('caseId').value.trim() || 'Case_A01',
+rawText: document.getElementById('rawText').value
+});
+document.getElementById('draft').textContent =
+res.zhCareLogDraft + '\n\n原文：' + res.originalText + '\n狀態：' + res.reviewStatus;
+});
+</script>
+</body>
+</html>

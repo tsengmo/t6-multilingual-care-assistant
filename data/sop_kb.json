@@ -1,0 +1,18 @@
+[
+  {
+    "id": "SOP_01",
+    "topic": "移位與防跌安全",
+    "keywords": ["移位", "輪椅", "防跌", "transfer", "kursi roda", "xe lăn", "ngã"],
+    "zh": "移位前務必鎖定輪椅雙邊煞車、收起腳踏板，並讓長輩雙腳平踩地面後再協助起身；若長輩體重較重或意識不清，須採雙人協作或使用移位輔具。",
+    "id_lang": "Sebelum memindahkan lansia, pastikan kedua rem kursi roda terkunci, lipat pijakan kaki, dan pastikan kaki lansia menapak lantai. Jika berat atau lemah, lakukan berdua atau gunakan alat bantu.",
+    "vi": "Trước khi di chuyển cụ, phải khóa cả hai phanh xe lăn, gập chỗ để chân và đảm bảo hai chân cụ chạm sàn. Nếu cụ nặng hoặc yếu, cần 2 người hỗ trợ hoặc dùng dụng cụ hỗ trợ."
+  },
+  {
+    "id": "SOP_02",
+    "topic": "飲水與防嗆咳",
+    "keywords": ["喝水", "飲水", "嗆咳", "minum", "tersedak", "uống nước", "sặc"],
+    "zh": "協助飲水時須讓長輩維持坐姿（至少 60 度以上），採小口慢飲；若有咳嗽或吞嚥困難徵兆應立即暫停，並通知護理師評估（系統不做醫療診斷）。",
+    "id_lang": "Pastikan lansia duduk tegak (minimal 60 derajat) saat minum sedikit demi sedikit. Jika batuk atau sulit menelan, segera hentikan dan lapor perawat.",
+    "vi": "Khi hỗ trợ uống nước, để cụ ngồi thẳng (ít nhất 60 độ) và uống từng ngụm nhỏ. Nếu có dấu hiệu ho hoặc khó nuốt, dừng ngay và báo điều dưỡng."
+  }
+]
