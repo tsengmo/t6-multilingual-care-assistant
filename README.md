@@ -47,3 +47,8 @@
 - 回答範圍僅限 `data/sop_kb.json` 內的機構 SOP；超出範圍的問題會回覆「請直接詢問現場資深照服員或護理師」。
 - 本助理不提供醫療診斷；飲水嗆咳、吞嚥困難等徵兆應立即暫停並通知護理師評估。
 - 母語轉中文的結果為草稿（`DRAFT`），須由本國督導或護理師審閱確認；翻譯內容須由督導定期抽樣檢核。
+
+## 展示與下載
+
+- 線上展示（GitHub Pages）：https://tsengmo.github.io/t6-multilingual-care-assistant/
+- 下載最新版（APK／EXE）：https://github.com/tsengmo/t6-multilingual-care-assistant/releases/latest
